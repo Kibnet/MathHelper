@@ -8,6 +8,8 @@ import {
   toMixedNumber,
   isRepeatingDecimal,
   convertFraction,
+  convertMixedFraction,
+  mixedToImproper,
   formatSimplifiedFraction,
   formatMixedNumber,
   formatDecimal,
@@ -219,5 +221,59 @@ describe('formatDecimal', () => {
 
   test('убирает лишние нули', () => {
     expect(formatDecimal(1.5, false)).toBe('1.5');
+  });
+});
+
+describe('mixedToImproper', () => {
+  test('преобразует 1 3/4 в 7', () => {
+    expect(mixedToImproper(1, 3, 4)).toBe(7);
+  });
+
+  test('преобразует 2 1/3 в 7', () => {
+    expect(mixedToImproper(2, 1, 3)).toBe(7);
+  });
+
+  test('преобразует -1 3/4 в -7', () => {
+    expect(mixedToImproper(-1, 3, 4)).toBe(-7);
+  });
+
+  test('преобразует 0 3/4 в 3 (только дробь)', () => {
+    expect(mixedToImproper(0, 3, 4)).toBe(3);
+  });
+
+  test('преобразует 5 0/4 в 20 (только целая часть)', () => {
+    expect(mixedToImproper(5, 0, 4)).toBe(20);
+  });
+});
+
+describe('convertMixedFraction', () => {
+  test('преобразует 1 3/4', () => {
+    const result = convertMixedFraction(1, 3, 4);
+    
+    expect(result.decimal).toBe(1.75);
+    expect(result.simplified).toEqual({ numerator: 7, denominator: 4 });
+    expect(result.mixed).toEqual({ whole: 1, numerator: 3, denominator: 4 });
+  });
+
+  test('преобразует 0 3/4 (только дробь)', () => {
+    const result = convertMixedFraction(0, 3, 4);
+    
+    expect(result.decimal).toBe(0.75);
+    expect(result.simplified).toEqual({ numerator: 3, denominator: 4 });
+  });
+
+  test('преобразует 2 4/8 и сокращает', () => {
+    const result = convertMixedFraction(2, 4, 8);
+    
+    expect(result.decimal).toBe(2.5);
+    expect(result.simplified).toEqual({ numerator: 5, denominator: 2 });
+  });
+
+  test('выбрасывает ошибку при делении на ноль', () => {
+    expect(() => convertMixedFraction(1, 3, 0)).toThrow(FractionError);
+  });
+
+  test('выбрасывает ошибку для дробных чисел', () => {
+    expect(() => convertMixedFraction(1.5, 3, 4)).toThrow(FractionError);
   });
 });

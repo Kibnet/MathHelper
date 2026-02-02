@@ -204,3 +204,47 @@ export function formatDecimal(decimal: number, isRepeating: boolean, precision =
   
   return formatted;
 }
+
+/**
+ * Преобразует смешанное число в неправильную дробь
+ * @param whole - целая часть (может быть 0 или пустой)
+ * @param numerator - числитель дробной части
+ * @param denominator - знаменатель
+ * @returns числитель неправильной дроби
+ */
+export function mixedToImproper(whole: number, numerator: number, denominator: number): number {
+  // Определяем знак: если целая часть отрицательная, результат отрицательный
+  const sign = whole < 0 ? -1 : 1;
+  const absWhole = Math.abs(whole);
+  
+  // whole * denominator + numerator (с учётом знака)
+  return sign * (absWhole * Math.abs(denominator) + Math.abs(numerator));
+}
+
+/**
+ * Выполняет полное преобразование смешанного числа
+ * @param whole - целая часть (0 если только дробь)
+ * @param numerator - числитель
+ * @param denominator - знаменатель
+ * @returns результат преобразования
+ * @throws FractionError при невалидном вводе
+ */
+export function convertMixedFraction(whole: number, numerator: number, denominator: number): FractionResult {
+  // Валидация
+  if (!Number.isFinite(whole) || !Number.isFinite(numerator) || !Number.isFinite(denominator)) {
+    throw new FractionError('Все числа должны быть конечными');
+  }
+  
+  if (!Number.isInteger(whole) || !Number.isInteger(numerator) || !Number.isInteger(denominator)) {
+    throw new FractionError('Все числа должны быть целыми');
+  }
+  
+  if (denominator === 0) {
+    throw new FractionError('Деление на ноль невозможно');
+  }
+
+  // Преобразуем смешанное число в неправильную дробь
+  const improperNumerator = mixedToImproper(whole, numerator, denominator);
+  
+  return convertFraction(improperNumerator, denominator);
+}

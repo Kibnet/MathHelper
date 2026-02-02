@@ -835,6 +835,50 @@
   align-items: center;
 }
 
+/* Визуальный ввод дроби (целая часть + вертикальная дробь) */
+.fraction-visual-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fraction-whole {
+  width: 70px !important;
+  flex: 0 0 auto !important;
+  text-align: center;
+  font-size: 1.3rem !important;
+  padding: 12px 8px !important;
+}
+
+.fraction-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.fraction-vertical .fraction-numerator,
+.fraction-vertical .fraction-denominator {
+  width: 100px !important;
+  text-align: center;
+  padding: 8px !important;
+  font-size: 1rem !important;
+}
+
+.fraction-line {
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  min-width: 100px;
+  border-radius: 2px;
+  margin: 2px 0;
+}
+
+.fraction-convert-btn {
+  width: 100%;
+}
+
 .fraction-numerator,
 .fraction-denominator {
   width: 90px !important;
